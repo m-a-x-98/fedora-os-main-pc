@@ -23,8 +23,12 @@ modules:
         - vim-enhanced
         - chafa
         - visidata
-        - glow 
+        #- glow 
         - distrobox
+        - grim
+        - slurp
+        - swappy
+        - jq
     remove:
       packages:
         # example: removing firefox (in favor of the flatpak)
@@ -39,11 +43,12 @@ modules:
         # If no repo information is specified, Flathub will be used by default
         install: # system flatpaks we want all users to have and not remove
           - org.mozilla.firefox
-          - md.obsidian.Obsidian 
-          - com.discordapp.discord
-          - com.spotify.client 
-          - com.visualstudio.code 
+          - com.discordapp.Discord
+          - com.spotify.Client 
+          - com.visualstudio.code
+          - com.vivaldi.Vivaldi
           - io.mpv.Mpv 
+          - md.obsidian.Obsidian 
       - scope: user # Also add Flathub user repo, but no user packages
 
   - type: systemd
