@@ -1,0 +1,14 @@
+[Unit]
+Description=VMware shared folders
+After=vmtoolsd.service open-vm-tools.service
+ConditionVirtualization=vmware
+
+[Service]
+Type=simple
+ExecStartPre=/usr/bin/mkdir -p /var/mnt/hgfs
+ExecStart=/usr/bin/vmhgfs-fuse -f .host:/ /var/mnt/hgfs -o subtype=vmhgfs-fuse,allow_other,uid=1000,gid=1000
+ExecStop=/usr/bin/umount /var/mnt/hgfs
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

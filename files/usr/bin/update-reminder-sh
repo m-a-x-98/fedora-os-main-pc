@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Remind about a staged update, or an image older than MAX_DAYS.
+set -u
+MAX_DAYS=10
+json=$(timeout 20 rpm-ostree status --json 2>/dev/null) || exit 0
+staged=$(printf '%s' "$json" | jq '[.deployments[] | select(.staged == true)] | length' 2>/dev/null)
+ts=$(printf '%s' "$json" | jq -r 'first(.deployments[] | select(.booted == true) | .timestamp) // empty' 2>/dev/null)
+
+case "$staged" in ''|*[!0-9]*) staged=0 ;; esac
+if [ "$staged" -gt 0 ]; then
+ notify-send -a update-reminder "Update ready" "An update is staged. Reboot to apply it."; exit 0
+fi
+
+case "$ts" in ''|*[!0-9]*) exit 0 ;; esac
+days=$(( ( $(date +%s) - ts ) / 86400 ))
+[ "$days" -ge "$MAX_DAYS" ] && notify-send -a update-reminder "System is ${days} days old" "Run: rpm-ostree upgrade"
+exit 0

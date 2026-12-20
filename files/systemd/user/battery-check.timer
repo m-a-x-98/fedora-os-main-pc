@@ -1,0 +1,9 @@
+[Unit]
+Description=Check battery every minute
+
+[Timer]
+OnStartupSec=1min
+OnUnitActiveSec=1min
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,6 @@
+[Unit]
+Description=Remind about system updates
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/update-reminder

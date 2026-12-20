@@ -1,0 +1,10 @@
+[Unit]
+Description=Update reminder three times a day
+
+[Timer]
+OnStartupSec=5min
+OnCalendar=*-*-* 09,13,18:00:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

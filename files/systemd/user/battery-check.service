@@ -1,0 +1,6 @@
+[Unit]
+Description=Battery level check
+ConditionPathExistsGlob=/sys/class/power_supply/BAT*
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/battery-check
