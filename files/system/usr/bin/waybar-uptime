@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Waybar JSON: uptime in days/hours.
+set -u
+secs=$(cut -d. -f1 /proc/uptime 2>/dev/null)
+case "$secs" in ''|*[!0-9]*) exit 0 ;; esac
+d=$(( secs / 86400 )); h=$(( secs % 86400 / 3600 )); m=$(( secs % 3600 / 60))
+if [ "$d" -gt 0 ]; then txt="${d}d ${h}h"; else txt="${h}h ${m}m"; fi 
+cls=normal
+[ "$d" -ge 7 ] && cls=warning
+[ "$d" -ge 14 ] && cls=critical
+printf '{"text":"%s","tooltip":"Uptime %s","class":"%s"}\n' "$txt" "$txt" "$cls"
